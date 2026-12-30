@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Portfolio demo. Copyright 2026 stmr. All rights reserved. -->
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cornice, avalanche forecasting desk</title>
+  <meta name="description" content="Cornice turns overnight observations into a published avalanche bulletin before 7:30.">
+  <meta name="theme-color" content="#f7fafc">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32'%3E%3Cpath fill='%23122a4e' d='M1 29C10 27 16 18 21 8c2-4 7-6 11-4 4 2 5 7 2 9-2 1-5 0-5-3-3 6-2 13 10 19Z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/sofia-sans-condensed.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="#/today" aria-label="Cornice, today"><span id="brand-mark"></span>Cornice</a>
+    <nav class="tabs" id="tabs" aria-label="Screens"></nav>
+    <div class="shift">
+      <p class="shift-clock"><span id="clock-day"></span> <b id="clock-time"></b></p>
+      <a class="shift-deadline" id="deadline" href="#/bulletin"></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="note">Cornice draws its map and charts in the browser. Turn on JavaScript to use it.</p></noscript>
+    <section class="screen today" id="screen-today" aria-label="Today" hidden></section>
+    <section class="screen page" id="screen-observations" aria-label="Observations" hidden></section>
+    <section class="screen page" id="screen-profile" aria-label="Snow profile" hidden></section>
+    <section class="screen page" id="screen-bulletin" aria-label="Bulletin" hidden></section>
+    <section class="screen page" id="screen-stations" aria-label="Stations" hidden></section>
+  </main>
+
+  <footer class="foot">
+    <p>Sample data for a fictional region. Not for real safety decisions.</p>
+    <button type="button" class="link" id="about-open">About this data</button>
+  </footer>
+
+  <dialog class="dialog" id="about" aria-labelledby="about-title">
+    <form method="dialog">
+      <h2 id="about-title">About this data</h2>
+      <p>The Hallin Massif does not exist. Its terrain is grown in your browser, and every reading, report and name is made up. For real tours, read the bulletin of your own avalanche service.</p>
+      <label class="tick"><input type="checkbox" id="simulate-offline"><span>Simulate a lost connection<small>Loading reports and publishing will fail until you turn this off.</small></span></label>
+      <div class="dialog-actions">
+        <button type="button" class="button is-quiet" id="reset-data">Reset sample data</button>
+        <button class="button">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

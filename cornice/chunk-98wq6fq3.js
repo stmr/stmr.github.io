@@ -1,0 +1,2 @@
+import{X}from"./chunk-zv39a6fv.js";import{le,T,Y}from"./chunk-nsm0sz50.js";function B(t,l,d=3.4){let o=t.getContext("2d");if(!o)return;let[p,s]=T(l),{width:i,height:n}=t,c=X();Y(o,i,n,{x:p,y:s,width:d,height:d*n/i},c);let r=i/2,e=n/2,x=`rgb(${c.ink.map((f)=>Math.round(f*255)).join(" ")})`;for(let[f,a]of[["#fff",9],[x,3.5]]){o.beginPath(),o.arc(r,e,14,0,7);for(let[h,g]of[[1,0],[-1,0],[0,1],[0,-1]])o.moveTo(r+h*14,e+g*14),o.lineTo(r+h*28,e+g*28);o.strokeStyle=f,o.lineWidth=a,o.lineCap="round",o.stroke()}}var Z=(t)=>le(...T(t));
+export{B,Z};

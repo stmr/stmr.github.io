@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>stmr: websites built around one living scene</title>
+  <meta name="description" content="Three live website templates by stmr: an avalanche forecasting desk, a marble maker and a night train.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="stmr: websites built around one living scene">
+  <meta property="og:description" content="Three live website templates: an avalanche forecasting desk, a marble maker and a night train.">
+  <meta property="og:image" content="https://stmr.github.io/img/taw.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23123b47' d='M0 0h32v11H0z'/%3E%3Cpath fill='%23fdedc4' d='M0 11h32v10H0z'/%3E%3Cpath fill='%23d8261f' d='M0 21h32v11H0z'/%3E%3C/svg%3E">
+  <style>
+    @font-face { font-family: Onest; src: url(fonts/onest.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Sofia Sans Condensed"; src: url(fonts/sofia-sans-condensed.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Bagel Fat One"; src: url(fonts/bagel-fat-one.woff2) format("woff2"); font-display: swap; }
+    @font-face { font-family: "Young Serif"; src: url(fonts/young-serif.woff2) format("woff2"); font-display: swap; }
+
+    :root { --edge: max(clamp(1.25rem, 5vw, 5rem), (100vw - 84rem) / 2); }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: #16202b; font: 400 clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)/1.6 Onest, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+    h1, h2, p { margin: 0; text-wrap: pretty; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+    header { padding: clamp(3rem, 8vw, 6.5rem) var(--edge) clamp(2.5rem, 6vw, 5rem); }
+    header p { max-width: 38rem; margin-top: 1.25rem; }
+    h1 { max-width: 16ch; font-weight: 700; font-size: clamp(2.4rem, 1.4rem + 4.4vw, 5rem); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+
+    .work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.75rem, 5vw, 5rem); align-items: center; padding: clamp(3rem, 7vw, 6rem) var(--edge); background: var(--ground); color: var(--ink); }
+    .work h2 { font: var(--title); letter-spacing: var(--track, -0.01em); }
+    .work p { max-width: 34rem; margin-top: 1rem; }
+    .work img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 1px 2px rgb(0 0 0 / .18), 0 18px 50px -18px rgb(0 0 0 / .45); }
+    .open { display: inline-flex; align-items: center; min-height: 3rem; margin-top: 1.75rem; padding: 0 1.5rem; border-radius: 99px; background: var(--button); color: var(--button-ink); font-weight: 600; text-decoration: none; }
+    .open:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+    .cornice { --ground: #dfe8f1; --ink: #122a4e; --button: #122a4e; --button-ink: #fff; --title: 800 clamp(3rem, 2rem + 4vw, 5.5rem)/.95 "Sofia Sans Condensed", sans-serif; }
+    .taw { --ground: #fdedc4; --ink: #14234d; --button: #1c42c2; --button-ink: #fff; --title: 400 clamp(2.7rem, 1.8rem + 3.4vw, 4.8rem)/1 "Bagel Fat One", sans-serif; }
+    .taw h2 { color: #1c42c2; }
+    .dormer { --ground: #123b47; --ink: #fff; --button: #f4c27a; --button-ink: #0b2630; --title: 400 clamp(2.8rem, 1.9rem + 3.6vw, 5rem)/1 "Young Serif", serif; }
+    .nana { --ground: #3b1f66; --ink: #fff3da; --button: #ffc83d; --button-ink: #1d1033; --title: 800 clamp(2.4rem, 1.7rem + 2.8vw, 4rem)/1 Onest, sans-serif; --track: -0.03em; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); }
+
+    footer { display: grid; gap: 1rem; padding: clamp(2.5rem, 6vw, 4.5rem) var(--edge); }
+    footer p { max-width: 44rem; }
+    footer small { font-size: .9375rem; color: #55616e; }
+    @media (max-width: 52rem) { .work, .nana { grid-template-columns: minmax(0, 1fr); } .work a:has(img) { order: -1; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Websites built around one living scene</h1>
+    <p>I’m stmr. I make website templates in plain HTML, CSS and JavaScript. All of these are live, so open one and touch things.</p>
+  </header>
+  <main>
+    <section class="work cornice">
+      <div>
+        <h2>Cornice</h2>
+        <p>A desk for avalanche forecasters. Paint the danger rose and the 3D mountain changes with it, then finish the bulletin and publish it before 7:30.</p>
+        <a class="open" href="cornice/">Open Cornice</a>
+      </div>
+      <a href="cornice/" tabindex="-1" aria-hidden="true"><img src="img/cornice.jpg" width="1800" height="1125" alt=""></a>
+    </section>
+    <section class="work taw">
+      <div>
+        <h2>Taw &amp; Alley</h2>
+        <p>A shop for handmade marbles. Choose the glass and the twist, and the whole page takes on the colours. There is a game of ringer further down.</p>
+        <a class="open" href="taw/">Open Taw &amp; Alley</a>
+      </div>
+      <a href="taw/" tabindex="-1" aria-hidden="true"><img src="img/taw.jpg" width="1440" height="900" alt="" loading="lazy"></a>
+    </section>
+    <section class="work dormer">
+      <div>
+        <h2>Dormer</h2>
+        <p>A night train you ride by scrolling, from dusk in Prague to breakfast by the Adriatic. Pull the blind down, switch the lamp off, reserve a bed.</p>
+        <a class="open" href="dormer/">Open Dormer</a>
+      </div>
+      <a href="dormer/" tabindex="-1" aria-hidden="true"><img src="img/dormer.jpg" width="1440" height="900" alt="" loading="lazy"></a>
+    </section>
+    <section class="work nana">
+      <div>
+        <h2>Nana Knuckles</h2>
+        <p>A browser game made in 48 hours for a game jam. An 83-year-old keeps knocking you down, and you have ten seconds to get up.</p>
+        <a class="open" href="https://stmr.itch.io/nana-knuckles">Play on itch.io</a>
+      </div>
+      <a href="https://stmr.itch.io/nana-knuckles" tabindex="-1" aria-hidden="true"><img src="img/nana.jpg" width="1260" height="1000" alt="" loading="lazy"></a>
+    </section>
+  </main>
+  <footer>
+    <p>I work with AI tools: the design, code, drawings and text here were made with Claude Code under my direction. Everything you see is drawn in code, with no stock images.</p>
+    <p><a href="https://github.com/stmr">github.com/stmr</a></p>
+    <small>The companies, people and data are fictional. © 2026 stmr. All rights reserved: these demos are for viewing, not for reuse. Fonts are under the SIL Open Font License.</small>
+  </footer>
+</body>
+</html>

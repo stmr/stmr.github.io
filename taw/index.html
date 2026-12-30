@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Portfolio demo. Copyright 2026 stmr. All rights reserved. -->
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taw &amp; Alley: handmade glass marbles, designed by you</title>
+  <meta name="description" content="Choose the core, the glass, the twist and the size. We make your marble by hand and send it in a cotton drawstring bag.">
+  <meta name="theme-color" content="#fdedc4">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bagel-fat-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#design">Skip to the marble designer</a>
+
+  <header class="top">
+    <a class="wordmark" href="#home" aria-label="Taw &amp; Alley, home">Taw <span aria-hidden="true">&amp;</span> Alley</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#design">Design a marble</a>
+      <a href="#made">How it is made</a>
+      <a href="#sizes">Sizes</a>
+      <a href="#ringer">Play ringer</a>
+      <a href="#care">Care and shipping</a>
+    </nav>
+    <button class="bag-button" type="button" data-open-bag>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 8.2C4.8 11 3.6 14 4.4 17.2c.6 2.5 3 3.8 7.6 3.8s7-1.3 7.6-3.8c.8-3.2-.4-6.2-3.2-9M6.6 7.2c1.7.9 9.1.9 10.8 0M8.4 6.8 6.8 3.6c1.6.7 2.9.6 5.2-.3 2.3.9 3.6 1 5.2.3l-1.6 3.2"/></svg>
+      <span>Bag</span>
+      <span class="bag-count" data-bag-count aria-hidden="true">0</span>
+      <span class="sr" data-bag-count-words>0 marbles in your bag</span>
+    </button>
+  </header>
+
+  <main>
+    <div class="table" id="table">
+      <!-- One marble serves the hero and the designer. It rolls from the first seat to the second. -->
+      <div class="rig" id="rig">
+        <canvas class="rig__canvas" id="marble" aria-hidden="true"></canvas>
+        <div class="rig__still" id="still" hidden></div>
+        <div class="rig__grip" id="grip" tabindex="0" role="group" aria-roledescription="rollable marble" aria-label="Your marble" aria-describedby="grip-help"></div>
+      </div>
+      <p class="sr" id="grip-help">Drag the marble or press the arrow keys to roll it.</p>
+
+      <section class="hero" id="home" aria-labelledby="headline">
+        <h1 class="hero__title" id="headline"><span>Made</span> <br class="hero__break"><span>for</span> <br><span>keeps</span></h1>
+        <div class="hero__seat" id="hero-seat"></div>
+        <div class="hero__copy">
+          <p>Pick the glass, set the twist, and we will make you one marble by hand.</p>
+          <a class="button" href="#design">Design your marble</a>
+        </div>
+      </section>
+
+      <section class="studio" id="design" aria-labelledby="design-title">
+        <div class="stage" id="stage">
+          <svg class="stage__ring" viewBox="0 0 600 600" aria-hidden="true">
+            <defs>
+              <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="grain"/>
+                <feDisplacementMap in="SourceGraphic" in2="grain" scale="9" result="rough"/>
+                <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 5.4" result="holes"/>
+                <feComposite in="rough" in2="holes" operator="in"/>
+              </filter>
+            </defs>
+            <path d="M318 24C470 28 578 150 576 303 574 462 452 577 299 576 143 575 22 455 24 298 26 141 150 20 330 27" filter="url(#chalk)"/>
+          </svg>
+          <div class="stage__seat" id="studio-seat"></div>
+          <div class="rule" id="rule" aria-hidden="true"><span id="rule-label">25 mm</span></div>
+        </div>
+
+        <form class="bench" id="bench">
+          <h2 id="design-title">Design your marble</h2>
+          <fieldset class="field">
+            <legend>Core</legend>
+            <div class="cores" id="cores"></div>
+            <p class="hint" id="core-note"></p>
+          </fieldset>
+          <div class="glasses" id="glasses"></div>
+          <div class="field">
+            <label class="field__label" for="twist">Twist <output id="twist-name" for="twist">Three-quarter turn</output></label>
+            <input type="range" id="twist" name="twist" min="0" max="6" step="1" value="3">
+          </div>
+          <fieldset class="field">
+            <legend>Size <span class="field__value" id="size-name"></span></legend>
+            <div class="sizes" id="size-options"></div>
+          </fieldset>
+          <div class="total">
+            <p class="total__words" id="summary" aria-live="polite"></p>
+            <p class="total__price"><span class="sr">Price </span><span id="price"></span></p>
+            <button class="button" type="submit" id="add">Add to bag</button>
+            <button class="button button--quiet" type="button" id="shuffle">Surprise me</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <section class="made" id="made" aria-labelledby="made-title">
+      <div class="section-head">
+        <h2 id="made-title">One rod, five moments</h2>
+        <p>The rod never stops turning. If it did, the hot glass would sag towards the floor. This one is wearing your colours.</p>
+      </div>
+      <div class="pull">
+        <canvas class="pull__rod" id="rod" role="img" aria-label="Drawing of a glass rod changing along its length: a clear hot gather on a steel rod, stripes of colour laid along it, the stripes pulled and twisted, a ball shaped in a wooden block, and the finished marble cut free."></canvas>
+        <ol class="pull__steps">
+          <li><h3>Gather</h3><p>A steel rod goes into the furnace and comes out carrying a glob of clear glass, soft as honey.</p></li>
+          <li><h3>Lay the colour</h3><p>Thin canes of coloured glass are pressed along the gather while it is still bright orange.</p></li>
+          <li><h3>Pull and twist</h3><p>One end stays still, the other turns. The straight canes become a swirl.</p></li>
+          <li><h3>Round it</h3><p>The end is turned in the hollow of a wet cherrywood block until it is a ball on a thin neck.</p></li>
+          <li><h3>Cut and cool</h3><p>The neck is snapped, the mark it leaves is ground flat, and the marble cools in the kiln overnight.</p></li>
+        </ol>
+      </div>
+      <p class="made__note">That small flat is called the pontil. Roll your marble and you will find it at one end of the twist.</p>
+    </section>
+
+    <section class="scale" id="sizes" aria-labelledby="sizes-title">
+      <div class="section-head">
+        <h2 id="sizes-title">Peewee to toebreaker</h2>
+        <p>Your marble in all five sizes, drawn to one scale beside an ordinary pencil. Choose one to use it in your design.</p>
+      </div>
+      <div class="scale__row" id="scale-row"></div>
+      <svg class="scale__pencil" viewBox="0 0 175 7" aria-hidden="true">
+        <path class="pencil__body" d="M8 0h150v7H8z"/><path class="pencil__side" d="M8 0h150v2.1H8z"/><path class="pencil__low" d="M8 5h150v2H8z"/>
+        <path class="pencil__band" d="M158 .1h8v6.8h-8z"/><path class="pencil__rubber" d="M166 .3h5.5a3.2 3.2 0 0 1 0 6.4H166z"/>
+        <path class="pencil__wood" d="M8 0 0 3.5 8 7c.9-.7.9-1.5 0-2.1.8-.9.8-1.9 0-2.8.8-.6.8-1.4 0-2.1z"/><path class="pencil__lead" d="M2.7 2.3 0 3.5l2.7 1.2z"/>
+      </svg>
+      <p class="scale__caption">Pencil: 7 mm thick, 175 mm long</p>
+    </section>
+
+    <section class="ringer" id="ringer" aria-labelledby="ringer-title">
+      <div class="ringer__words">
+        <h2 id="ringer-title">Knuckle down</h2>
+        <p>It means keep a knuckle on the ground when you shoot. The game is ringer, and your marble is the taw.</p>
+        <ol class="rules">
+          <li>Thirteen mibs make a cross in the middle of the ring.</li>
+          <li>Shoot your taw from the chalk line. Every mib you knock out is yours.</li>
+          <li>Knock one out while your taw stays inside, and you shoot again from where it lies.</li>
+          <li>Seven mibs win. Playing keepsies means you take them home.</li>
+        </ol>
+        <p class="ringer__how">Pull back from your taw and let go. Or tap the ring to aim, set the power, and press Shoot. On a keyboard, use the arrow keys and Enter.</p>
+      </div>
+      <div class="game">
+        <div class="game__board" id="board">
+          <canvas id="game" aria-hidden="true"></canvas>
+          <button class="game__taw" id="game-taw" type="button" aria-describedby="game-status">Taw. Left and right to aim, up and down for power, Enter to shoot.</button>
+          <div class="game__over" id="game-over" hidden>
+            <p class="game__result" id="game-result"></p>
+            <button class="button button--chalk" type="button" id="game-again">Play again</button>
+          </div>
+        </div>
+        <div class="game__bar">
+          <p class="game__score"><strong id="game-won">0 won</strong> <span id="game-shots">0 shots</span></p>
+          <label class="game__power">Power <input type="range" id="game-power" min="10" max="100" step="1" value="60"></label>
+          <button class="button button--chalk" type="button" id="game-shoot">Shoot</button>
+          <button class="button button--chalkline" type="button" id="game-reset">Rack again</button>
+        </div>
+        <p class="game__status" id="game-status" role="status">Your shot. Pull back from the taw.</p>
+      </div>
+    </section>
+
+    <section class="care" id="care" aria-labelledby="care-title">
+      <h2 id="care-title">Before you ask</h2>
+      <div class="care__list">
+        <details open><summary>Can I really play with it?</summary><p>Yes. Glass this thick takes knocks well, and small moon-shaped marks are part of a played marble. Shoot on packed earth or smooth concrete. Keep it off gravel, and never hit it with steel.</p></details>
+        <details><summary>How do I clean it?</summary><p>Warm water, a drop of dish soap, a soft cloth. Skip the dishwasher: fast changes in heat are the one thing that can crack it.</p></details>
+        <details><summary>Will the colours fade?</summary><p>No. The colour is glass all the way through, so sunlight does nothing to it. Do not leave a large marble on a sunny sill beside paper or curtains, though. It focuses light, just as you see on this page.</p></details>
+        <details><summary>Is it safe for children?</summary><p>Marbles are a choking hazard. Keep every size away from children under three, and give them to older children only when someone is watching.</p></details>
+        <details><summary>When will it arrive?</summary><p>We make your marble within ten working days, then post it in a cotton drawstring bag inside a stiff box. You get a tracking number the day it leaves.</p></details>
+        <details><summary>What if I change my mind?</summary><p>You can change the design until we start on it, usually two days after you order. If it arrives chipped or cracked, send a photo and we will make another.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <form class="letter" id="letter" novalidate>
+      <h2>First pick of the kiln</h2>
+      <p>One letter a month: new glass, odd marbles that came out better than planned, and first refusal on both.</p>
+      <div class="letter__field">
+        <label for="email">Email address</label>
+        <div class="letter__line">
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="letter-status">
+          <button class="button" type="submit">Sign up</button>
+        </div>
+        <p class="letter__status" id="letter-status" role="status"></p>
+      </div>
+    </form>
+    <div class="foot__end">
+      <a class="wordmark" href="#home" aria-label="Taw &amp; Alley, back to top">Taw <span aria-hidden="true">&amp;</span> Alley</a>
+      <nav aria-label="Footer">
+        <a href="#design">Design a marble</a>
+        <a href="#made">How it is made</a>
+        <a href="#sizes">Sizes</a>
+        <a href="#ringer">Play ringer</a>
+        <a href="#care">Care and shipping</a>
+      </nav>
+      <p>Taw &amp; Alley is a fictional studio. Nothing on this page is for sale.</p>
+    </div>
+  </footer>
+
+  <dialog class="bag" id="bag" aria-labelledby="bag-title">
+    <div class="bag__head">
+      <h2 id="bag-title" tabindex="-1">Your bag</h2>
+      <button class="icon-button" type="button" data-close-bag aria-label="Close bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="bag__body" id="bag-body"></div>
+    <p class="sr" id="bag-status" role="status"></p>
+  </dialog>
+
+  <noscript><p class="noscript">The marble, the designer and the bag need JavaScript. Please turn it on to use this page.</p></noscript>
+</body>
+</html>
